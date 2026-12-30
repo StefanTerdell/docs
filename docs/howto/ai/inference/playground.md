@@ -9,6 +9,7 @@ description: How to use the Cleura AI Inference Dashboard Playground
 To access the Playground, log into the [{{brand_ai_inference_dashboard}}](https://{{ai_inference_api_domain}}) with a User or an Admin [API key](api-keys.md).
 The dashboard layout differs by API key type.
 The following examples are from the User API key dashboard.
+If you use an Admin API key, click *Playground* in the left-hand pane, then use the tabs at the top of the main pane to switch between *Chat*, *Embeddings*, *Audio*, *Decisions*, and *Rerank*.
 
 ## Chat
 
@@ -72,3 +73,15 @@ Click *Run transcription* to begin.
 
 The transcribed text appears in the *TRANSCRIPTION* box, below the *SOURCE* box.
 
+## Decisions
+
+You can select the *Decisions* tool to have a model answer specific questions about a text.
+Type the text in the *INPUT* box of the main pane.
+Then, add one or more questions in the *QUESTIONS* box, and select a type for each: *Yes / no*, *Choice*, or *Score*.
+Click *Run decisions*, and the answers appear in the *ANSWERS* box.
+
+## Rerank
+
+You can select the *Rerank* tool to sort documents by how well they match a query.
+Type the query in the *QUERY* box of the main pane, and add the documents in the *DOCUMENTS* box.
+Click *Run rerank*, and the sorted documents appear in the *RANKING* box.
