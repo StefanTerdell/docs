@@ -34,7 +34,7 @@ def api_base_url() -> str:
     """Return the base URL for the Cleura AI inference API."""
     return os.environ.get(
         "OPENAI_API_BASE_URL",
-        "https://ai.cleura.cloud/v1",
+        "https://inference.cleura.cloud/v1",
     )
 
 

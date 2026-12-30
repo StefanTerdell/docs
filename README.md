@@ -23,6 +23,6 @@ tox -e update -- data/llms.json
 
 To leave out a model that the API key can access, add `--exclude <model-name>`.
 You can repeat this option.
-To use a different API endpoint, set `OPENAI_API_BASE_URL`, including the `/v1` suffix (the default is `https://ai.cleura.cloud/v1`).
+To use a different API endpoint, set `OPENAI_API_BASE_URL`, including the `/v1` suffix (the default is `https://inference.cleura.cloud/v1`).
 
 Run `tox -e update -- --help` to see all supported file paths.
