@@ -18,6 +18,6 @@ This controls how much computational effort an LLM puts into working through a p
 While the temperature influences how the LLM presents an answer, the effort influences how much reasoning it performs before it starts composing its response.
 
 When the effort is *None*, no explicit reasoning-effort level is requested, and the exact behavior depends on the provider.
-*Less* effort means faster responses and fewer reasoning tokens.
+*Low* effort means faster responses and fewer reasoning tokens.
 *Medium* effort means a balanced amount of reasoning and processing time.
 Finally, *High* effort means extensive reasoning, potentially better handling of difficult problems, but slower responses and higher token usage.

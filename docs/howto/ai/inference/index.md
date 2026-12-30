@@ -8,7 +8,7 @@ Peruse the following guides before you start using Large Language Models with yo
 * Create an [API key](api-keys.md),
 * access the [{{brand_ai_inference_dashboard}}](dashboard.md),
 * acquaint yourself with the [playground](playground.md),
-* review the [available models](models.md),
+* review the [available models](models.md) and create routes to them,
 * access LLMs via the [Open WebUI](openwebui.md),
 * monitor [API and token usage](api-token-usage.md).
 

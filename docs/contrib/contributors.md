@@ -13,3 +13,4 @@ These individuals have contributed to this documentation:
 * Dmitriy Rabotyagov
 * Sebastian Söderdahl
 * Pawel Stefanski
+* Stefan Terdell

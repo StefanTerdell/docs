@@ -41,7 +41,7 @@ Models load on GPUs based on usage patterns to reduce wait times.
 ## API access and authentication
 
 {{brand_ai_inference_service}} provides an [OpenAI](https://en.wikipedia.org/wiki/OpenAI)-compatible API, accessible through standard HTTPS endpoints.
-Customer authentication uses API keys generated and managed via the {{gui}}.
+Customer authentication uses API keys, which you create and manage in the {{gui}}.
 
 OpenAI-compatible API keys have:
 
@@ -54,6 +54,15 @@ API keys connect to {{company}} accounts.
 This tracks usage by projects, teams, or applications.
 
 For API details, see the [AI Services reference section](../../reference/services/ai/index.md).
+
+## Organizations, projects, and plans
+
+In the {{brand_ai_inference_service}}, your {{company}} account corresponds to an *organization*.
+An organization contains one or more *projects*, and each API key belongs to one of them.
+
+A *plan* defines the models that an organization can use, their prices, and any limits that apply.
+You can also create *routes*, which are names of your own that send requests to the models you choose.
+For details, see [how to create routes](../../howto/ai/inference/models.md#creating-routes).
 
 ## Supported models
 

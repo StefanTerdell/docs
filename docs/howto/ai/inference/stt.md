@@ -6,7 +6,7 @@ description: How to use the AI API via Python, for speech-to-text
 ??? note "Invite-only access"
     Access to {{brand_ai}} is currently invite-only.
 
-Of the [models](../../../reference/services/ai/inference/llms.md) we provide, `faster-whisper-large-v3` is optimized for speech-to-text (STT) applications, also known as *audio transcription*.
+Of the [models](../../../reference/services/ai/inference/llms.md) we provide, `whisper-large-v3` is optimized for speech-to-text (STT) applications, also known as *audio transcription*.
 
 More specifically, you may use {{brand}}'s OpenAI-compatible API to programmatically upload audio files and get back transcribed texts.
 
@@ -15,7 +15,7 @@ Here's how you can go about it with Python.
 ## Creating an AI API key
 
 If you do not already have one, [create a new AI API key](api-keys.md).
-Make sure the key has access to the `faster-whisper-large-v3` model.
+Make sure the key has access to the `whisper-large-v3` model.
 
 Make a note of the bearer token of the new API key.
 
@@ -33,7 +33,7 @@ client = OpenAI(
 
 with open("/path/to/the-audio-file.mp3", "rb") as audio_file:
     transcription = client.audio.transcriptions.create(
-        model="faster-whisper-large-v3",
+        model="whisper-large-v3",
         file=audio_file,
     )
 
