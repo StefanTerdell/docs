@@ -1,0 +1,64 @@
+{
+  "llms": [
+    {
+      "name": "deepseek-v4.1-flash-1017",
+      "author": "DeepSeek",
+      "author_link": "https://www.deepseek.com/",
+      "summary": "Complex reasoning, multimodal, agentic tasks"
+    },
+    {
+      "name": "eurollm-22b-instruct-2512",
+      "author": "EuroLLM project",
+      "author_link": "https://eurollm.io/",
+      "summary": "Complex reasoning"
+    },
+    {
+      "name": "glm-ocr",
+      "author": "Zhipu AI",
+      "author_link": "https://www.zhipuai.cn/en",
+      "summary": "Document understanding, OCR"
+    },
+    {
+      "name": "kb-whisper-large",
+      "author": "Kungliga Biblioteket & OpenAI",
+      "author_link": "https://kb-labb.github.io/",
+      "summary": "Speech recognition and translation (fine-tuned for Nordic languages)"
+    },
+    {
+      "name": "laya",
+      "author": "Convai Innovations",
+      "author_link": "https://convaiinnovations.com/",
+      "summary": "Fast, calibrated text classification"
+    },
+    {
+      "name": "mistral-small-4-119b-2603",
+      "author": "Mistral AI",
+      "author_link": "https://mistral.ai/",
+      "summary": "Complex reasoning, multimodal, agentic tasks"
+    },
+    {
+      "name": "qwen3-vl-embedding-8b",
+      "author": "Alibaba Cloud",
+      "author_link": "https://qwen.ai/",
+      "summary": "Retrieval-augmented generation (RAG) and search"
+    },
+    {
+      "name": "qwen3-vl-reranker-8b",
+      "author": "Alibaba Cloud",
+      "author_link": "https://qwen.ai/",
+      "summary": "Retrieval-augmented generation (RAG) and search"
+    },
+    {
+      "name": "qwen4-35b-a3b",
+      "author": "Alibaba Cloud",
+      "author_link": "https://qwen.ai/",
+      "summary": "Complex reasoning, multimodal, agentic tasks"
+    },
+    {
+      "name": "whisper-large-v3",
+      "author": "OpenAI",
+      "author_link": "https://openai.com/",
+      "summary": "Speech recognition and translation"
+    }
+  ]
+}
