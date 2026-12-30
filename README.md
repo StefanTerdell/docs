@@ -13,16 +13,16 @@ Some documentation pages include content generated from external sources.
 To update such pages, use `tox -e update` with the path to the file.
 
 For example, the [LLM reference page](docs/reference/services/ai/inference/llms.md) lists the models in `data/llms.json`.
-The update script creates that file from the model cards in the admin API (`GET /admin/v1/models`) of the Cleura AI Inference Service.
-To update it, you need an API key that can list the models:
+The update script creates that file from the model cards in the OpenAI-compatible models API (`GET /v1/models`) of the Cleura AI Inference Service.
+The API lists the models that your API key can access, so use an API key that is limited to the models to publish:
 
 ```bash
-export CLEURA_AI_API_KEY=<your-access-token>
-tox -e update -- data/llms.json --server-id <server-id> --exclude <model-name>
+export OPENAI_API_KEY=<your-api-key>
+tox -e update -- data/llms.json
 ```
 
-Use `--server-id` to list only the models that run on a specific server, and `--exclude` to leave out a model.
-You can repeat both options.
-To use a different API endpoint, set `CLEURA_AI_BASE_URL`.
+To leave out a model that the API key can access, add `--exclude <model-name>`.
+You can repeat this option.
+To use a different API endpoint, set `OPENAI_API_BASE_URL`, including the `/v1` suffix (the default is `https://ai.cleura.cloud/v1`).
 
 Run `tox -e update -- --help` to see all supported file paths.

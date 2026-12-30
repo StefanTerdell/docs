@@ -30,87 +30,71 @@ def register_handler(path_pattern: str):
 # llms.json handler
 # ---------------------------------------------------------------------------
 
-def admin_base_url() -> str:
-    """Return the base URL of the Cleura AI Inference Service."""
+def api_base_url() -> str:
+    """Return the base URL for the Cleura AI inference API."""
     return os.environ.get(
-        "CLEURA_AI_BASE_URL",
-        "https://ai.cleura.cloud",
-    ).rstrip("/")
+        "OPENAI_API_BASE_URL",
+        "https://ai.cleura.cloud/v1",
+    )
 
 
 def api_key() -> str:
     """Return the API key from the environment."""
-    return os.environ.get("CLEURA_AI_API_KEY", "")
+    return os.environ.get("OPENAI_API_KEY", "")
 
 
 def fetch_models(base_url: str, key: str) -> list[dict]:
-    """Fetch the list of models from the admin API.
+    """Fetch the list of available models from the API.
 
-    Uses ``GET /admin/v1/models``, which includes the model card fields.
+    Uses the OpenAI-compatible ``GET /v1/models`` endpoint.
     """
-    url = f"{base_url}/admin/v1/models"
+    url = f"{base_url}/models"
     headers = {"Authorization": f"Bearer {key}"}
 
     click.echo(f"Fetching models from {url} …")
     response = requests.get(url, headers=headers, timeout=30)
     response.raise_for_status()
 
-    models = response.json()
+    data = response.json()
+    models = data.get("data", [])
     click.echo(f"Received {len(models)} model(s).")
     return models
 
 
-def select_models(
-    models: list[dict],
-    server_ids: tuple[str, ...],
-    excluded: tuple[str, ...],
-) -> list[dict]:
-    """Return the models to list in the documentation.
-
-    Keeps the models that run on one of the *server_ids* (all models, if
-    there are none), except the ones named in *excluded*.
-    """
-    return [
-        m for m in models
-        if (not server_ids or m.get("server_id") in server_ids)
-        and m["name"] not in excluded
-    ]
-
-
 def model_entry(model: dict) -> dict:
     """Return the model card fields that the documentation shows."""
-    missing = [f for f in ("author", "summary") if not model.get(f)]
+    card = model.get("cleura_model_card") or {}
+
+    missing = [f for f in ("author", "summary") if not card.get(f)]
     if missing:
         raise click.ClickException(
-            f"model card of {model['name']} lacks: {', '.join(missing)}"
+            f"model card of {model['id']} lacks: {', '.join(missing)}"
         )
 
-    fields = ("name", "author", "author_link", "summary")
-    return {f: model[f] for f in fields if model.get(f)}
+    fields = ("author", "author_link", "summary")
+    return {"name": model["id"]} | {f: card[f] for f in fields if card.get(f)}
 
 
 @register_handler("data/llms.json")
-def handle_llms(
-    path: str,
-    server_ids: tuple[str, ...],
-    excluded: tuple[str, ...],
-) -> None:
+def handle_llms(path: str, excluded: tuple[str, ...]) -> None:
     """Handle ``data/llms.json``."""
     if not path.endswith("data/llms.json"):
         return
 
     key = api_key()
     if not key:
-        click.echo("Error: CLEURA_AI_API_KEY is not set.", err=True)
+        click.echo("Error: OPENAI_API_KEY is not set.", err=True)
         sys.exit(1)
 
-    models = fetch_models(admin_base_url(), key)
-    models = select_models(models, server_ids, excluded)
+    base_url = api_base_url()
+    models = fetch_models(base_url, key)
+    models = [m for m in models if m["id"] not in excluded]
     if not models:
         raise click.ClickException("no models left to list")
 
-    # Sort alphabetically by model name so the file is reproducible.
-    entries = sorted(map(model_entry, models), key=lambda e: e["name"])
+    # Sort alphabetically by model ID so the file is reproducible.
+    models = sorted(models, key=lambda m: m["id"])
+    entries = [model_entry(m) for m in models]
 
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"llms": entries}, f, ensure_ascii=False, indent=2)
@@ -150,26 +134,16 @@ class _HelpCommand(click.Command):
 @click.command(cls=_HelpCommand)
 @click.argument("path", type=click.Path(exists=True))
 @click.option(
-    "--server-id",
-    "server_ids",
-    multiple=True,
-    help="List only models that run on this server (repeatable).",
-)
-@click.option(
     "--exclude",
     "excluded",
     multiple=True,
     help="Do not list the model with this name (repeatable).",
 )
-def main(
-    path: str,
-    server_ids: tuple[str, ...],
-    excluded: tuple[str, ...],
-) -> None:
+def main(path: str, excluded: tuple[str, ...]) -> None:
     """Generate or update documentation files from upstream data sources."""
 
     for suffix, handler in handlers.items():
-        handler(path, server_ids, excluded)
+        handler(path, excluded)
 
 
 if __name__ == "__main__":
