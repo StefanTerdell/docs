@@ -88,7 +88,11 @@ def handle_llms(path: str, excluded: tuple[str, ...]) -> None:
 
     base_url = api_base_url()
     models = fetch_models(base_url, key)
-    models = [m for m in models if m["id"] not in excluded]
+    # A shutdown_date marks a deprecated model.
+    models = [
+        m for m in models
+        if m["id"] not in excluded and not m.get("shutdown_date")
+    ]
     if not models:
         raise click.ClickException("no models left to list")
 
@@ -140,7 +144,10 @@ class _HelpCommand(click.Command):
     help="Do not list the model with this name (repeatable).",
 )
 def main(path: str, excluded: tuple[str, ...]) -> None:
-    """Generate or update documentation files from upstream data sources."""
+    """Generate or update documentation files from upstream data sources.
+
+    Models that the API returns with a shutdown_date are not listed.
+    """
 
     for suffix, handler in handlers.items():
         handler(path, excluded)

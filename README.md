@@ -21,7 +21,8 @@ export OPENAI_API_KEY=<your-api-key>
 tox -e update -- data/llms.json
 ```
 
-To leave out a model that the API key can access, add `--exclude <model-name>`.
+The script leaves out deprecated models, which are those that the API returns with a `shutdown_date`.
+To leave out any other model that the API key can access, add `--exclude <model-name>`.
 You can repeat this option.
 To use a different API endpoint, set `OPENAI_API_BASE_URL`, including the `/v1` suffix (the default is `https://inference.cleura.cloud/v1`).
 
