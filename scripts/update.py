@@ -63,7 +63,7 @@ def fetch_models(base_url: str, key: str) -> list[dict]:
 
 def model_entry(model: dict) -> dict:
     """Return the model card fields that the documentation shows."""
-    card = model.get("cleura_model_card") or {}
+    card = model.get("cleura") or model.get("cleura_model_card") or {}
 
     missing = [f for f in ("author", "summary") if not card.get(f)]
     if missing:
